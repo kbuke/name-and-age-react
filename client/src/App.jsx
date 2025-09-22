@@ -1,33 +1,46 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+
+// Create a new function component that has state for name and age
+// Create a text input that when updated will update the name state
+// Create a plus and minus button that will update the age state and display the state between the two buttons
+// Display the string My name is {name} and I am {age} years old in your JSX
+// Repeat but for a class component instead of a function component
+
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [name, setName] = useState("Kaan")
+  const [age, setAge] = useState(31)
 
   return (
     <>
       <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+        <h1>My name is {name}, and I am {age} years old.</h1>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
+
+      <div>
+        <input 
+          type='text'
+          defaultValue={name}
+          onChange={e => setName(e.target.value)}
+        />
+
+        <div>
+
+          <br/>
+
+          <button
+            onClick={() => setAge(age + 1)}
+          >
+            Increase Age
+          </button>
+
+          <button
+            onClick={() => setAge(age - 1)}
+          >
+            Decrease Age
+          </button>
+        </div>
       </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
     </>
   )
 }
